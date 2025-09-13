@@ -1,0 +1,14 @@
+import { User } from "@/models";
+import { Request, Response } from "express";
+
+export const getCurrentUser = async (req: Request, res: Response) => {
+  const user = await User.findOne({
+    id: req.user.id,
+  });
+
+  if (!user) {
+    return res.error("User not found", 404);
+  }
+
+  return res.success(user, "User fetched successfully");
+};
